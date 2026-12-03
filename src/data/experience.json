@@ -1,0 +1,48 @@
+[
+  {
+    "company": "Porto",
+    "role": "Engenheira de Software",
+    "location": "São Paulo, Brasil",
+    "startDate": "2024-04",
+    "endDate": null,
+    "highlights": [
+      "Desenvolvimento e implementação de funcionalidades conforme especificações e arquiteturas definidas.",
+      "Revisão de código, apoio a padrões de codificação e integração com componentes e middleware de terceiros.",
+      "Atuação na correção de bugs e implementação de melhorias.",
+      "Desenvolvimento com AWS Lambda e Node.js 18; integração com API Gateway, SQS, SNS, Step Functions, CloudWatch, CloudFront e IAM.",
+      "Uso de Jenkins, GitLab, Terraform e Jest em fluxos de CI/CD; atuação com Adobe Experience Manager e Java 11."
+    ]
+  },
+  {
+    "company": "Porto",
+    "role": "Analista de TI",
+    "location": "São Paulo, Brasil",
+    "startDate": "2022-07",
+    "endDate": "2024-04",
+    "highlights": [
+      "Participante da 15ª Turma de Formação em TI da Porto Seguro."
+    ]
+  },
+  {
+    "company": "TOTVS",
+    "role": "Técnica de Infraestrutura — Cloud",
+    "location": "São Paulo e região, Brasil",
+    "startDate": "2019-10",
+    "endDate": "2022-07",
+    "highlights": [
+      "Atendimento de solicitações de instalação e manutenção de ambientes Protheus e seus componentes, incluindo banco de dados.",
+      "Configuração de ambientes de produção e homologação, análise de logs, APSDU, Configurador, Workflow e Webservices.",
+      "Experiência com SQL Server e fundamentos de servidores, redes, IPv4, roteamento, DNS, Windows e Linux."
+    ]
+  },
+  {
+    "company": "TOTVS",
+    "role": "Jovem Aprendiz — CST Fiscal",
+    "location": "São Paulo e região, Brasil",
+    "startDate": "2018-07",
+    "endDate": "2019-10",
+    "highlights": [
+      "Conferência de notas fiscais, lançamentos no ERP Protheus, retenção de impostos e controle de arquivos XML."
+    ]
+  }
+]

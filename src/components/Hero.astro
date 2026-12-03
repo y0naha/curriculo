@@ -1,0 +1,86 @@
+---
+import type { ProfileData } from '../types/profile';
+
+interface Props {
+  profile: ProfileData;
+}
+
+const { profile } = Astro.props;
+const avatarPath = profile.avatar.startsWith('/')
+  ? profile.avatar.slice(1)
+  : profile.avatar;
+const basePath = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const avatar = `${basePath}${avatarPath}`;
+---
+
+<section
+  class='relative isolate overflow-hidden border-b border-[var(--line)] bg-[var(--surface-soft)]'
+  id='home'
+  aria-labelledby='hero-title'
+>
+  <div
+    class='pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(var(--grid-line)_1px,transparent_1px),linear-gradient(90deg,var(--grid-line)_1px,transparent_1px)] [background-size:2rem_2rem]'
+  >
+  </div>
+  <div
+    class='mx-auto grid w-[min(100%-2rem,72rem)] items-center gap-12 py-16 md:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)] md:py-24'
+  >
+    <div>
+      <p
+        class='mb-4 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]'
+      >
+        Software Engineer <span aria-hidden='true'>·</span> Cloud <span
+          aria-hidden='true'>·</span
+        > DevOps
+      </p>
+      <h1
+        class='mb-6 max-w-3xl font-display text-4xl font-semibold leading-tight text-[var(--text)] sm:text-5xl lg:text-6xl'
+        id='hero-title'
+      >
+        {profile.name}<span class='text-[var(--accent)]'>.</span>
+      </h1>
+      <p class='mb-3 text-lg font-medium text-[var(--text)]'>
+        {profile.headline}
+      </p>
+      <p class='max-w-2xl text-base leading-7 text-[var(--muted)]'>
+        {profile.summary}
+      </p>
+      <p class='mt-4 font-mono text-xs text-[var(--muted)]'>
+        {profile.location}
+      </p>
+      <div class='mt-8 flex flex-wrap gap-3 print:hidden'>
+        <a
+          class='inline-flex min-h-11 items-center gap-2 rounded-sm bg-[var(--accent)] px-5 font-semibold text-[var(--page)] no-underline hover:opacity-90'
+          href='#projects'>Ver projetos <span aria-hidden='true'>↘</span></a
+        >
+        <a
+          class='inline-flex min-h-11 items-center rounded-sm border border-[var(--line)] bg-[var(--surface)] px-5 font-semibold text-[var(--text)] no-underline hover:border-[var(--accent)]'
+          href={`mailto:${profile.links.email}`}>Contato</a
+        >
+      </div>
+      <p class='mt-7 font-mono text-xs text-[var(--muted)]'>
+        AWS <span class='text-[var(--highlight)]'>/</span> Terraform <span
+          class='text-[var(--highlight)]'>/</span
+        > Node.js <span class='text-[var(--highlight)]'>/</span> Grafana k6
+      </p>
+    </div>
+    <figure class='mx-auto w-full max-w-md md:ml-auto'>
+      <img
+        class='aspect-[528/473] w-full rounded-sm border border-[var(--line)] object-cover shadow-[12px_12px_0_var(--accent)]'
+        src={avatar}
+        alt='Ilustração de duas pessoas colaborando em um computador'
+        width='528'
+        height='473'
+        fetchpriority='high'
+        decoding='async'
+      />
+      <figcaption
+        class='mt-5 flex items-center gap-3 font-mono text-xs text-[var(--muted)]'
+      >
+        <span class='text-[var(--highlight)]'>01</span> Construir, automatizar, medir.
+      </figcaption>
+    </figure>
+  </div>
+</section>

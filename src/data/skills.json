@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Cloud & Infrastructure",
+    "items": [
+      "AWS Lambda",
+      "API Gateway",
+      "SQS",
+      "SNS",
+      "Step Functions",
+      "CloudWatch",
+      "CloudFront",
+      "IAM",
+      "Terraform",
+      "Linux"
+    ]
+  },
+  {
+    "name": "Software Engineering",
+    "items": [
+      "Node.js 18",
+      "Java 11",
+      "Adobe Experience Manager",
+      "Microsserviços",
+      "Jest"
+    ]
+  },
+  {
+    "name": "DevOps & Delivery",
+    "items": [
+      "CI/CD",
+      "Jenkins",
+      "GitLab",
+      "Terraform",
+      "Scrum",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "name": "Performance Engineering",
+    "items": ["Grafana k6", "Testes de carga", "Testes de stress"]
+  }
+]
