@@ -1,0 +1,30 @@
+{
+  "name": "Larissa Ionafa",
+  "headline": "Software Engineer @ Porto | AWS Certified | Node.js",
+  "location": "São Paulo, São Paulo, Brasil",
+  "summary": "Engenheira de software com experiência em Node.js, microsserviços, AWS e CI/CD. Atuação no desenvolvimento e integração de soluções, com experiência anterior em infraestrutura cloud e operações de TI.",
+  "avatar": "/assets/sua_imagem.png",
+  "links": {
+    "email": "lionafa@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/larissa-ionafa/",
+    "github": "https://github.com/y0naha",
+    "blog": "https://desu-troyed.tumblr.com/"
+  },
+  "education": {
+    "institution": "Impacta Tecnologia",
+    "qualification": "Bacharelado em Ciência da Computação",
+    "period": "2020–2023"
+  },
+  "certifications": [
+    "AWS Certified Cloud Practitioner",
+    "DevSecOps Fundamentos",
+    "Enterprise Design Thinking Practitioner",
+    "TF - Programação Web",
+    "Introdução à Ciência da Computação com Python Parte 1"
+  ],
+  "languages": [
+    { "name": "Português", "level": "Nativo ou bilíngue" },
+    { "name": "Inglês", "level": "Uso profissional" },
+    { "name": "Espanhol", "level": "Elementar" }
+  ]
+}

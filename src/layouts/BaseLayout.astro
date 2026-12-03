@@ -1,0 +1,70 @@
+---
+import type { ProfileData } from '../types/profile';
+import '../styles/global.css';
+import '../styles/print.css';
+
+interface Props {
+  title: string;
+  description: string;
+  profile: ProfileData;
+}
+
+const { title, description, profile } = Astro.props;
+const siteUrl = Astro.site ?? new URL('https://y0naha.github.io');
+const basePath = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const canonicalUrl = new URL(basePath, siteUrl);
+const avatarPath = profile.avatar.startsWith('/')
+  ? profile.avatar.slice(1)
+  : profile.avatar;
+const socialImage = new URL(`${basePath}${avatarPath}`, siteUrl);
+---
+
+<!doctype html>
+<html lang='pt-BR' data-theme='dark'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <meta name='author' content={profile.name} />
+    <meta name='description' content={description} />
+    <meta name='theme-color' content='#111815' />
+    <link rel='canonical' href={canonicalUrl.href} />
+    <link
+      rel='icon'
+      type='image/png'
+      sizes='152x152'
+      href={`${basePath}assets/icon.png`}
+    />
+    <link rel='preconnect' href='https://fonts.googleapis.com' />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <link
+      href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap'
+      rel='stylesheet'
+    />
+    <meta property='og:type' content='website' />
+    <meta property='og:locale' content='pt_BR' />
+    <meta property='og:site_name' content={profile.name} />
+    <meta property='og:title' content={title} />
+    <meta property='og:description' content={description} />
+    <meta property='og:url' content={canonicalUrl.href} />
+    <meta property='og:image' content={socialImage.href} />
+    <meta name='twitter:card' content='summary_large_image' />
+    <meta name='twitter:title' content={title} />
+    <meta name='twitter:description' content={description} />
+    <meta name='twitter:image' content={socialImage.href} />
+    <title>{title}</title>
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        document.documentElement.dataset.theme =
+          savedTheme === 'light' ? 'light' : 'dark';
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+  </head>
+  <body class='min-h-screen bg-[var(--page)] text-[var(--text)]'>
+    <slot />
+  </body>
+</html>

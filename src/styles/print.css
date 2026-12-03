@@ -1,0 +1,68 @@
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  :root {
+    color-scheme: light;
+    --page: #ffffff;
+    --surface: #ffffff;
+    --surface-soft: #f3f5f2;
+    --text: #111111;
+    --muted: #333333;
+    --line: #b8c0ba;
+    --accent: #155d4b;
+    --highlight: #7a3928;
+  }
+
+  html,
+  body {
+    min-width: 0;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10pt;
+    scroll-behavior: auto;
+  }
+
+  .site-header,
+  [data-theme-toggle],
+  [class~="print:hidden"] {
+    display: none !important;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+
+  .experience-entry,
+  article,
+  figure {
+    break-inside: avoid;
+  }
+
+  section {
+    padding-block: 8mm !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  footer {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  li {
+    color: #111111 !important;
+  }
+
+  img {
+    max-width: 55mm;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,171 @@
+---
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import Navbar from '../components/Navbar.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import TechStack from '../components/TechStack.astro';
+import experienceData from '../data/experience.json';
+import profileData from '../data/profile.json';
+import skillsData from '../data/skills.json';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublicRepositories } from '../services/github';
+import type {
+  ExperienceEntry,
+  ProfileData,
+  SkillGroup,
+} from '../types/profile';
+
+const profile: ProfileData = profileData;
+const experiences: ExperienceEntry[] = experienceData;
+const skills: SkillGroup[] = skillsData;
+const repositories = await getPublicRepositories();
+const pageTitle = `${profile.name} | ${profile.headline}`;
+const pageDescription = `${profile.summary} ${profile.education.qualification} na ${profile.education.institution}.`;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} profile={profile}>
+  <a
+    class='sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[var(--text)] focus:px-4 focus:py-2 focus:text-[var(--page)]'
+    href='#main'>Pular para o conteúdo</a
+  >
+  <Navbar name={profile.name} />
+  <main id='main'>
+    <Hero profile={profile} />
+    <TechStack groups={skills} />
+    <ExperienceTimeline entries={experiences} />
+
+    <section
+      class='bg-[var(--surface-soft)] py-16 md:py-20'
+      id='projects'
+      aria-labelledby='projects-title'
+    >
+      <div class='mx-auto w-[min(100%-2rem,72rem)]'>
+        <div
+          class='mb-9 flex flex-col justify-between gap-4 md:flex-row md:items-end'
+        >
+          <div>
+            <p
+              class='mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]'
+            >
+              04 / GitHub
+            </p>
+            <h2
+              class='font-display text-3xl font-semibold text-[var(--text)] sm:text-4xl'
+              id='projects-title'
+            >
+              Projetos públicos
+            </h2>
+          </div>
+          <p class='max-w-lg text-sm leading-6 text-[var(--muted)]'>
+            Repositórios e metadados consultados no build. Linguagens e tópicos
+            refletem o GitHub quando disponíveis.
+          </p>
+        </div>
+        <div class='grid gap-x-8 gap-y-3 md:grid-cols-2 lg:grid-cols-3'>
+          {
+            repositories.map(repository => (
+              <ProjectCard repository={repository} />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section
+      class='mx-auto grid w-[min(100%-2rem,72rem)] gap-12 py-16 md:grid-cols-2 md:py-20'
+      id='education'
+      aria-labelledby='education-title'
+    >
+      <div>
+        <p
+          class='mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]'
+        >
+          05 / Formação
+        </p>
+        <h2
+          class='font-display text-3xl font-semibold text-[var(--text)]'
+          id='education-title'
+        >
+          {profile.education.qualification}
+        </h2>
+        <p class='mt-3 text-[var(--muted)]'>
+          {profile.education.institution}
+          <span aria-hidden='true'>·</span>
+          {profile.education.period}
+        </p>
+        <div class='mt-9'>
+          <h3
+            class='mb-4 font-display text-xl font-semibold text-[var(--text)]'
+          >
+            Idiomas
+          </h3>
+          <ul class='grid gap-3'>
+            {
+              profile.languages.map(language => (
+                <li class='flex justify-between gap-4 border-b border-[var(--line)] pb-2 text-sm'>
+                  <span class='font-medium text-[var(--text)]'>
+                    {language.name}
+                  </span>
+                  <span class='text-right text-[var(--muted)]'>
+                    {language.level}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <div>
+        <p
+          class='mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--highlight)]'
+        >
+          Certificações &amp; cursos
+        </p>
+        <ul class='grid gap-3'>
+          {
+            profile.certifications.map(certification => (
+              <li class='border-b border-[var(--line)] pb-3 text-sm text-[var(--text)]'>
+                {certification}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section
+      class='bg-[var(--footer-bg)] py-14 text-[var(--footer-text)]'
+      id='contact'
+      aria-labelledby='contact-title'
+    >
+      <div
+        class='mx-auto grid w-[min(100%-2rem,72rem)] gap-8 md:grid-cols-[1fr_auto] md:items-end'
+      >
+        <div>
+          <p
+            class='mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--highlight)]'
+          >
+            06 / Contato
+          </p>
+          <h2
+            class='font-display text-3xl font-semibold text-[var(--footer-text)]'
+            id='contact-title'
+          >
+            Vamos construir algo resiliente.
+          </h2>
+          <p class='mt-3 max-w-xl text-sm leading-6 text-[var(--footer-muted)]'>
+            Aberta a conversas sobre engenharia de software, cloud, DevOps e
+            performance.
+          </p>
+        </div>
+        <a
+          class='inline-flex min-h-11 items-center gap-3 border-b border-[var(--footer-line)] py-2 font-semibold no-underline hover:text-[var(--highlight)]'
+          href={`mailto:${profile.links.email}`}
+          >{profile.links.email} <span aria-hidden='true'>↗</span></a
+        >
+      </div>
+    </section>
+  </main>
+  <Footer profile={profile} />
+</BaseLayout>

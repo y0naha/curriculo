@@ -1,0 +1,51 @@
+---
+import type { GithubRepository } from '../types/github';
+
+interface Props {
+  repository: GithubRepository;
+}
+
+const { repository } = Astro.props;
+const updatedAt = new Intl.DateTimeFormat('pt-BR', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(repository.updated_at));
+---
+
+<article class='flex h-full flex-col border-t border-[var(--line)] py-5'>
+  <div
+    class='mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[var(--muted)]'
+  >
+    <span>{repository.language ?? 'Repositório público'}</span>
+    <span>Atualizado {updatedAt}</span>
+  </div>
+  <h3 class='font-display text-xl font-semibold text-[var(--text)]'>
+    <a
+      class='no-underline hover:text-[var(--accent)]'
+      href={repository.html_url}
+      target='_blank'
+      rel='noopener noreferrer'
+    >
+      {repository.name}
+      <span aria-hidden='true'>↗</span>
+    </a>
+  </h3>
+  <p class='mt-2 flex-1 text-sm leading-6 text-[var(--muted)]'>
+    {
+      repository.description ??
+        'Repositório público de código e experimentação.'
+    }
+  </p>
+  {
+    repository.topics.length > 0 && (
+      <ul class='mt-4 flex flex-wrap gap-2' aria-label='Tópicos do repositório'>
+        {repository.topics.slice(0, 4).map(topic => (
+          <li class='rounded-sm bg-[var(--surface-soft)] px-2 py-1 font-mono text-[11px] text-[var(--accent)]'>
+            {topic}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>
